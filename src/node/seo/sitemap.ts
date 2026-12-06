@@ -28,7 +28,7 @@ export const sitemapXml = (posts: Post[]): string => {
     ...STATIC_ROUTES.map((route) => ({ loc: `${SITE_URL}${route}`, lastmod: '' })),
     ...posts.map((post) => ({
       loc: `${SITE_URL}/post/${post.slug}.html`,
-      lastmod: post.updated || post.date,
+      lastmod: post.update || post.date,
     })),
   ]
 

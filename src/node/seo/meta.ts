@@ -77,7 +77,7 @@ export function articleJsonLd(post: Post, url: string) {
     headline: post.title,
     description: post.description || SITE_DESCRIPTION,
     datePublished: post.date,
-    dateModified: post.updated || post.date,
+    dateModified: post.update || post.date,
     mainEntityOfPage: url,
     author: { '@type': 'Person', name: SITE_TITLE },
   }

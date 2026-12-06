@@ -9,11 +9,11 @@ const REFRESH_ICON = ICON_REFRESH.replace('<svg ', '<svg class="refresh-icon" ')
 const HISTORY_ICON = ICON_CLOCK.replace('<svg ', '<svg class="history-icon" ')
 
 // 更新时间块：图标 + 更新时间
-const UPDATE_BLOCK = (updated: string): string => `<div class="update-time">
+const UPDATE_BLOCK = (value: string): string => `<div class="update-time">
   ${REFRESH_ICON}
   <div class="update-info">
     <span>更新于</span>
-    <span>${updated}</span>
+    <span>${value}</span>
   </div>
 </div>`
 
@@ -32,14 +32,14 @@ ${items}
 /* ====================<post-edit>==================== */
 /*
  * fn:生成更新时间块
- * des:文章有 updated 字段时输出更新时间块，否则返回空串
+ * des:文章有 update 字段时输出更新时间块，否则返回空串
  * type:public
  * param:post 文章数据
  * return：更新时间块 HTML，缺省为空串
  */
 export function updateBlockHtml(post: Post): string {
-  if (!post.updated) return ''
-  return UPDATE_BLOCK(escapeHtml(post.updated))
+  if (!post.update) return ''
+  return UPDATE_BLOCK(escapeHtml(post.update))
 }
 
 /*

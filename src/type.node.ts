@@ -16,7 +16,7 @@ export interface Post {
   order: number
   title: string
   date: string
-  updated: string
+  update: string
   category: string
   tags: string[]
   description: string
