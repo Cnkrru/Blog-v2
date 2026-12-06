@@ -1,0 +1,169 @@
+/* ====================<PostEdit（发布时间 / 更新 / 历史）>==================== */
+
+/* ---------- PostEdit ---------- */
+.edit-area {
+  width: 100%;
+  height: fit-content;
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid color-mix(in srgb, var(--g-color) 30%, transparent);
+  border-radius: var(--radius-md);
+  margin: var(--space-sm) 0;
+  box-sizing: border-box;
+
+  background: color-mix(in srgb, var(--g-color) 20%, transparent);
+  color: var(--g-text);
+}
+
+.publish-time,
+.update-time {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.calendar-icon {
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  color: var(--g-color);
+  background: color-mix(in srgb, var(--g-color) 12%, transparent);
+}
+
+.refresh-icon {
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  color: var(--g-color);
+  background: color-mix(in srgb, var(--g-color) 8%, transparent);
+}
+
+.pulish-info,
+.update-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pulish-info span:first-child,
+.update-info span:first-child {
+  font-size: 11px;
+  opacity: 0.5;
+  line-height: 1;
+}
+
+.pulish-info span:last-child,
+.update-info span:last-child {
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  color: var(--g-color);
+  line-height: 1;
+}
+
+.update-time {
+  margin-left: auto;
+}
+
+.history-area {
+  margin: var(--space-sm) 0;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid color-mix(in srgb, var(--g-color) 30%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--g-color) 20%, transparent);
+  color: var(--g-text);
+  box-sizing: border-box;
+}
+
+.history-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--g-color);
+}
+
+.history-icon {
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  color: var(--g-color);
+  background: color-mix(in srgb, var(--g-color) 10%, transparent);
+}
+
+.history-list {
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.history-item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.history-item time {
+  flex-shrink: 0;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 12px;
+  color: var(--g-color);
+  opacity: 0.7;
+}
+
+.history-item span {
+  color: var(--g-text);
+}
+
+@media (max-width: 768px) {
+  .edit-area {
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+  }
+
+  .calendar-icon,
+  .refresh-icon {
+    width: 28px;
+    height: 28px;
+    padding: 7px;
+  }
+}
+
+@media (max-width: 480px) {
+  .edit-area {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+  }
+
+  .publish-time,
+  .update-time {
+    width: 100%;
+  }
+
+  .update-time {
+    margin-left: 0;
+  }
+
+  .history-item {
+    flex-direction: column;
+    gap: 2px;
+  }
+}

@@ -1,0 +1,53 @@
+.ink.light {
+    --g-color:#b23a2e;                      /* 朱砂红 */
+    --g-on-color:#ffffff;                   /* 主色上的文字（朱砂深，压白字） */
+    --g-bg:#efe9db;                         /* 宣纸色 */ 
+    --glass-r:251;                          /* 玻璃底色 R（= 宣纸亮面，对齐 blog-map） */
+    --glass-g:248;                          /* 玻璃底色 G */
+    --glass-b:239;                          /* 玻璃底色 B */
+    --g-text:#2b2722;                      /* 墨色 */
+    --g-hover: #8f2c22;                     /* 深朱砂 */
+    --g-shadow: rgba(74, 60, 40, 0.14);     /* 墨色阴影 */
+    --g-gradient: linear-gradient(90deg, #b23a2e, #6b6557, #3a5a6a, #5a7a4a, #b23a2e);    
+}
+
+.ink.dark {
+    --g-color:#d25043;                      /* 朱砂红 */
+    --g-on-color:#16140f;                   /* 主色上的文字（夜色朱砂偏亮，压墨字） */
+    --g-bg:#16140f;                         /* 宣纸色 */ 
+    --glass-r:43;                           /* 玻璃底色 R（= 夜墨面，调亮） */
+    --glass-g:40;                           /* 玻璃底色 G */
+    --glass-b:35;                           /* 玻璃底色 B */
+    --g-text:#ece6d8;                      /* 墨色 */
+    --g-hover: #d25043;                     /* 深朱砂 */
+    --g-shadow: rgba(0, 0, 0, 0.45);     /* 墨色阴影 */
+    --g-gradient: linear-gradient(90deg, #b23a2e, #6b6557, #3a5a6a, #5a7a4a, #b23a2e);    
+}
+
+/* ====================<代码高亮CSS>==================== */
+.ink.light {
+    --shiki-background: #f2ede2;                 /* 宣纸底 */
+    --shiki-foreground: #2b2722;                 /* 墨色正文 */
+    --shiki-token-keyword: #cf222e;              /* 朱砂红关键字 */
+    --shiki-token-function: #6f42c1;             /* 墨紫函数名 */
+    --shiki-token-string: #0a3069;               /* 普通字符串 */
+    --shiki-token-string-expression: #0a3069;    /* 深蓝字符串 */
+    --shiki-token-constant: #0550ae;             /* 蓝常量 */
+    --shiki-token-parameter: #953800;            /* 褐参数 */
+    --shiki-token-punctuation: #2b2722;          /* 标点（随正文） */
+    --shiki-token-link: #0550ae;                 /* 链接蓝 */
+    --shiki-token-comment: #59636e;              /* 灰注释 */
+}
+.ink.dark {
+    --shiki-background: #1e1b16;                 /* 夜墨底 */
+    --shiki-foreground: #ece6d8;                 /* 墨白正文 */
+    --shiki-token-keyword: #ff7b72;              /* 亮朱砂关键字 */
+    --shiki-token-function: #d2a8ff;             /* 淡紫函数名 */
+    --shiki-token-string: #a5d6ff;               /* 普通字符串 */
+    --shiki-token-string-expression: #a5d6ff;    /* 亮蓝字符串 */
+    --shiki-token-constant: #79c0ff;             /* 亮蓝常量 */
+    --shiki-token-parameter: #ffa657;            /* 橙参数 */
+    --shiki-token-punctuation: #ece6d8;          /* 标点（随正文） */
+    --shiki-token-link: #79c0ff;                 /* 链接亮蓝 */
+    --shiki-token-comment: #8b949e;              /* 灰注释 */
+}

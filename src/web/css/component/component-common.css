@@ -1,0 +1,29 @@
+/* ====================<通用状态助手>==================== */
+
+.is-hidden {
+  display: none !important;
+}
+
+.view-panel {
+  display: none;
+}
+
+.view-panel.on {
+  display: block;
+}
+
+.tag-list .tag-panel {
+  display: none;
+}
+
+.tag-list .tag-panel.on {
+  display: flex;
+}
+
+.link-page {
+  display: none;
+}
+
+.link-page.on {
+  display: block;
+}

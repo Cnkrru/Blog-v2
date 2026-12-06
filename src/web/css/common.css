@@ -1,0 +1,242 @@
+/* ==========<页面初始化css>========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+input,
+button,
+textarea,
+select {
+  border: none;
+  outline: none;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  vertical-align: middle;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: normal;
+}
+
+hr {
+  margin: 0;
+  padding: 0;
+}
+
+dialog:not([open]) {
+  display: none;
+}
+
+dialog,
+dialog[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+}
+
+/* body关系到页面布局,不是复制过来的模板代码 */
+body {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* 接上高度链。html/body 的 100% 到这里就断了——四块区域挂在 #app 之下，
+   而 #app 原先没有任何 height/display 规则，于是任何 height:100% 都拿不到确定父高，
+   内容少的页面整页高度只剩内容高度，#app 底部那条空隙直接露出背景（手机端标签/归档页最明显）。
+   补上后 #app 才是真正的纵向容器，.center 吃满剩余高度，玻璃块铺满视口、页脚贴底 */
+#app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+#app > .center {
+  flex: 1;
+}
+
+/* ==========<commoncss========== */
+
+/* 四大区域玻璃化 */
+.header,
+.sidebar,
+.footer,
+.main {
+  background-color: rgba(var(--glass-r), var(--glass-g), var(--glass-b), var(--glass-opacity));
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  position: relative;
+}
+h1::after,
+h2::after {
+  width: 64%;
+  height: 4px;
+
+  left: 0;
+  bottom: -8px;
+
+  content: '';
+  position: absolute;
+
+  background: linear-gradient(
+    90deg,
+    var(--g-color) 0%,
+    color-mix(in srgb, var(--g-color) 45%, transparent) 70%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  filter: blur(0.6px);
+  opacity: 0.6;
+}
+
+/*=========== 链接悬停（主色 + 可选光晕，光晕用 color-mix 派生） ===========*/
+a:hover {
+  color: var(--g-color);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--g-color) 25%, transparent);
+}
+
+/*=========== 分隔线（用 --common-shadow，随主题明暗） ===========*/
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--shadow-sm), transparent);
+  margin: 16px 0;
+}
+
+/*=========== icon颜色 ===========*/
+.icon {
+  color: var(--g-text);
+}
+
+/*=========== 全局滚动条 ===========*/
+/* WebKit 系（Chrome/Edge/Safari）：用伪元素逐层定制 */
+::-webkit-scrollbar {
+  /* 滚动条整体：定宽高 */
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  /* 轨道：透明，只看得到滑块 */
+  background: transparent;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  /* 滑块：渐变主题色 + 内缩 */
+  background: linear-gradient(180deg, var(--g-color), var(--common-hover));
+  border-radius: 10px;
+  border: 2px solid transparent; /* 用透明边框做"内缩" */
+  background-clip: content-box; /* 关键：背景只画在内容区，留出 2px 空隙 */
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); /* 高光描边 */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  /* 悬停：换整条渐变 */
+  background: var(--g-gradient);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+  /* 横竖滚动条交汇角 */
+  background: transparent;
+}
+
+/* Firefox：没有伪元素，用标准属性（两行搞定） */
+* {
+  scrollbar-width: thin; /* 细条 */
+  scrollbar-color: var(--g-color) transparent; /* thumb 轨道 */
+}
+
+/*=========== 首页与内页互切的入场过渡 ===========*/
+/* 布局壳只在跨首页边界时重新挂载，因此挂载动画天然只在这类切换时播放；
+   不做遮罩、不拦导航，只让新内容自己淡入上浮 */
+.header,
+.center,
+.footer {
+  animation: page-fade 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.main {
+  animation: page-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes page-rise {
+  from {
+    transform: translateY(8px);
+  }
+}
+
+/*=========== 客户端路由切换 ===========*/
+/* 首页模式下隐藏内页布局壳，但保留音乐播放器等常驻节点 */
+body.index-mode .header,
+body.index-mode .center,
+body.index-mode .footer {
+  display: none;
+}
+
+.main.route-enter {
+  animation: page-rise-route 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-rise-route {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/*=========== 小屏隐藏下划线，避免拥挤 ===========*/
+@media (max-width: 768px) {
+  /* [响应式-sm] 手机 */
+  h1::after,
+  h2::after {
+    display: none;
+  }
+  /* 抽屉打开时锁住底层页面滚动（body 是页面级滚动容器，特异性(0,1,1)足以覆盖 body 的 overflow:auto） */
+  body:has(.sidebar-open) {
+    overflow: hidden;
+  }
+}

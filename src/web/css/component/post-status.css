@@ -1,0 +1,100 @@
+/* ====================<PostStatus（字数 / 阅读时长）>==================== */
+
+/* ---------- PostStatus ---------- */
+.status-area {
+  width: 100%;
+  height: fit-content;
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width) solid color-mix(in srgb, var(--g-color) 30%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--g-color) 20%, transparent);
+
+  margin: var(--space-sm) 0;
+  box-sizing: border-box;
+}
+
+.word-count,
+.reading-time {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.file-icon,
+.clock-icon {
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  color: var(--g-color);
+  background: color-mix(in srgb, var(--g-color) 12%, transparent);
+}
+
+.word-info,
+.reading-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.word-info span,
+.reading-info span {
+  line-height: 1;
+}
+
+.word-info span:first-child,
+.reading-info span:first-child {
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  color: var(--g-color);
+}
+
+.word-info span:last-child,
+.reading-info span:last-child {
+  font-size: 11px;
+  color: var(--g-text);
+  opacity: 0.45;
+}
+
+.reading-time {
+  margin-left: auto;
+}
+
+@media (max-width: 768px) {
+  .status-area {
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+  }
+
+  .file-icon,
+  .clock-icon {
+    width: 28px;
+    height: 28px;
+    padding: 7px;
+  }
+}
+
+@media (max-width: 480px) {
+  .status-area {
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .word-info span:first-child,
+  .reading-info span:first-child {
+    font-size: 13px;
+  }
+
+  .word-info span:last-child,
+  .reading-info span:last-child {
+    font-size: 10px;
+  }
+}

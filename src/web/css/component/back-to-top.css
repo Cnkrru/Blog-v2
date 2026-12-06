@@ -1,0 +1,49 @@
+/* ====================<BackToTop>==================== */
+
+/* ---------- BackToTop ---------- */
+.back-top-btn {
+  position: fixed;
+  right: 40px;
+  bottom: 40px;
+  z-index: 999;
+
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: var(--radius-full);
+  background-color: var(--g-color);
+
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: back-top-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.back-top-btn:hover {
+  transform: scale(1.08);
+}
+
+.back-top-btn:active {
+  transform: scale(0.94);
+}
+
+@keyframes back-top-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+.back-icon {
+  color: white;
+}
+
+.back-top-btn .progress {
+  position: absolute;
+  inset: -4px;
+  border-radius: var(--radius-full);
+  z-index: -1;
+  background: conic-gradient(var(--g-color) var(--scroll-deg, 0deg), transparent 0);
+}

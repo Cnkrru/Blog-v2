@@ -1,0 +1,142 @@
+/* 页面公共组件：列表容器、分页、卡片入场动画 */
+.list-area {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 仅文章列表与友链列表的分页区使用；设置页也有 .btn-area，不能写成全局选择器 */
+.post-list .btn-area,
+.link-list .btn-area {
+  flex-shrink: 0;
+  width: 90%;
+  max-width: 90%;
+  margin: var(--space-lg) auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs);
+}
+
+.pager-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--space-xs);
+}
+
+.page-side {
+  flex-shrink: 0;
+  padding: var(--space-sm) var(--space-lg);
+  border: var(--border-width) solid color-mix(in srgb, var(--g-color) 25%, transparent);
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--g-text);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.page-side:hover:not(:disabled) {
+  border-color: var(--g-color);
+  color: var(--g-color);
+  transform: translateY(-1px);
+}
+
+.page-side:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page-num {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 var(--space-sm);
+  border: var(--border-width) solid color-mix(in srgb, var(--g-color) 25%, transparent);
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--g-text);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.page-num:hover:not(:disabled) {
+  border-color: var(--g-color);
+  color: var(--g-color);
+  transform: translateY(-1px);
+}
+
+.page-side:active:not(:disabled),
+.page-num:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+}
+
+.page-num:disabled {
+  border-color: transparent;
+  background: transparent;
+  cursor: default;
+}
+
+.page-num.page-on {
+  background-color: var(--g-color);
+  border-color: var(--g-color);
+  color: #fff;
+}
+
+.pager-info {
+  font-size: 13px;
+  color: var(--g-text);
+  opacity: 0.6;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ====================<响应式>==================== */
+@media (max-width: 768px) {
+  .post-list .btn-area,
+  .link-list .btn-area {
+    width: 100%;
+    margin-top: var(--space-md);
+  }
+  .pager-nav {
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+  }
+  .page-side {
+    padding: var(--space-xs) var(--space-md);
+    font-size: 13px;
+  }
+  .page-num {
+    min-width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pager-nav {
+    gap: 6px;
+  }
+  .page-side {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: 12px;
+  }
+  .page-num {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 var(--space-xs);
+    font-size: 12px;
+  }
+}

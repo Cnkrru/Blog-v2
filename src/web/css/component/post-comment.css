@@ -1,0 +1,150 @@
+/* ====================<PostComment>==================== */
+
+/* ---------- PostComment ---------- */
+.comment {
+  width: 100%;
+  height: fit-content;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: var(--space-sm);
+
+  border: var(--border-width) solid color-mix(in srgb, var(--g-color) 25%, transparent);
+  border-radius: var(--space-lg);
+  margin: var(--space-sm);
+}
+
+.comment-head {
+  width: 100%;
+  height: fit-content;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-bottom: var(--border-width) solid color-mix(in srgb, var(--g-color) 25%, transparent);
+  margin: var(--space-sm);
+
+  color: var(--g-text);
+}
+
+.comment-text {
+  width: 100%;
+  height: fit-content;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: var(--g-color);
+  font-style: italic;
+}
+
+.comment-box {
+  position: relative;
+
+  width: 100%;
+  height: fit-content;
+  min-height: 220px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: var(--space-lg);
+}
+
+.comment-box iframe {
+  width: 100%;
+  border: none;
+}
+
+.comment-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+
+  padding: var(--space-lg);
+
+  pointer-events: none;
+}
+
+.comment-skeleton-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.comment-skeleton-avatar {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: var(--radius-full);
+}
+
+.comment-skeleton-lines {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.comment-skeleton-line {
+  height: 12px;
+  border-radius: var(--radius-full);
+}
+
+.comment-skeleton-line-long {
+  width: 58%;
+}
+
+.comment-skeleton-line-short {
+  width: 34%;
+}
+
+.comment-skeleton-input {
+  height: 96px;
+  border-radius: var(--radius-md);
+}
+
+.comment-skeleton-avatar,
+.comment-skeleton-line,
+.comment-skeleton-input {
+  background: color-mix(in srgb, var(--g-text) 10%, transparent);
+  animation: comment-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes comment-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.comment-failed {
+  color: var(--g-text);
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .comment {
+    margin: var(--space-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  .comment-box {
+    padding: var(--space-sm);
+  }
+
+  .comment-skeleton {
+    padding: var(--space-sm);
+  }
+}

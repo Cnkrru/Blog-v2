@@ -1,0 +1,60 @@
+/*
+ * terminal 终端组件插件
+ *
+ * 语法：标准围栏代码块，语言名 console（与 GitHub / VitePress 的终端代码块一致），
+ * 以 `$ ` 开头的行按命令渲染，其余按输出渲染：
+ *   ```console
+ *   $ npm i -D @hello/vdoc
+ *   added 1 package
+ *   ```
+ * Mac 风格三色圆点顶栏，编译期直出纯 HTML。
+ */
+import type { ComponentPlugin } from './base.ts'
+
+/* ====================<html-template>==================== */
+// 命令行（$ 提示符）
+const TERMINAL_CMD = (esc: (s: string) => string, cmd: string): string =>
+  `\n        <div class="terminal-line terminal-cmd"><span class="terminal-prompt">$</span> ${esc(
+    cmd,
+  )}</div>`
+
+// 输出行
+const TERMINAL_OUT = (esc: (s: string) => string, line: string): string =>
+  `\n        <div class="terminal-line">${esc(line)}</div>`
+
+// 终端窗口：Mac 风格三色圆点顶栏 + 行体
+const TERMINAL_WINDOW = (rows: string): string => `
+<div class="terminal" v-pre>
+    <div class="terminal-bar">
+        <span class="terminal-dot dot-red"></span>
+        <span class="terminal-dot dot-yellow"></span>
+        <span class="terminal-dot dot-green"></span>
+        <span class="terminal-title">terminal</span>
+    </div>
+    <div class="terminal-body">${rows}
+    </div>
+</div>`
+
+/* ====================<plugin-implementation>==================== */
+
+/*
+ * fn:注册终端组件
+ * des:把 console 围栏块逐行渲染成终端窗口，`$ ` 开头按命令、其余按输出
+ * type:public
+ * param:无
+ * return：组件插件对象
+ */
+export const terminalBlock: ComponentPlugin = {
+  name: 'terminal',
+  fenceLangs: ['console'],
+  render(ctx, content) {
+    const esc = ctx.escapeHtml
+    const rows = content
+      .split('\n')
+      .map((l) => l.replace(/\s+$/, ''))
+      .filter((l) => l.trim().length > 0)
+      .map((l) => (l.startsWith('$ ') ? TERMINAL_CMD(esc, l.slice(2)) : TERMINAL_OUT(esc, l)))
+      .join('')
+    return TERMINAL_WINDOW(rows)
+  },
+}

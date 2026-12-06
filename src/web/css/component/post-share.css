@@ -1,0 +1,217 @@
+/* ====================<PostShare（分享 / 二维码 / 赞助）>==================== */
+
+/* ---------- PostShare ---------- */
+.share-area {
+  width: 100%;
+  height: fit-content;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.share-box {
+  width: fit-content;
+  height: max-content;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  gap: var(--space-sm);
+
+  padding: var(--space-md);
+  border: var(--border-width) solid color-mix(in srgb, var(--g-color) 25%, transparent);
+  border-radius: var(--space-lg);
+}
+
+.share-icon {
+  color: var(--g-text);
+  opacity: 0.6;
+}
+
+.share-text {
+  color: var(--g-text);
+  opacity: 0.6;
+}
+
+.share-box .btn-list {
+  width: fit-content;
+  height: fit-content;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.share-box .btn {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--g-color);
+}
+
+.share-box .weixin {
+  background: #07c160;
+  border-color: #06ad56;
+  color: #fff;
+}
+.share-box .weixin:hover {
+  background: #06ad56;
+}
+
+.share-box .qq {
+  background: #12b7f5;
+  border-color: #0fa5d8;
+  color: #fff;
+}
+.share-box .qq:hover {
+  background: #0fa5d8;
+}
+
+.share-box .weibo {
+  background: #e6162d;
+  border-color: #c81023;
+  color: #fff;
+}
+.share-box .weibo:hover {
+  background: #c81023;
+}
+
+.share-box .tg {
+  background: #229ed9;
+  border-color: #1b8ac0;
+  color: #fff;
+}
+.share-box .tg:hover {
+  background: #1b8ac0;
+}
+
+.share-box .facebook {
+  background: #1877f2;
+  border-color: #1466ce;
+  color: #fff;
+}
+.share-box .facebook:hover {
+  background: #1466ce;
+}
+
+.share-box .x {
+  background: #000000;
+  border-color: #111111;
+  color: #fff;
+}
+.share-box .x:hover {
+  background: #111111;
+}
+
+.share-box .copy-btn {
+  background: var(--g-color);
+  border-color: var(--g-hover);
+  color: #fff;
+}
+.share-box .copy-btn:hover {
+  background: var(--g-hover);
+}
+
+.qrcode-dialog {
+  gap: var(--space-sm);
+}
+
+.qrcode-dialog[open] {
+  width: fit-content;
+  height: fit-content;
+
+  padding: var(--space-md);
+  border: var(--border-width) solid color-mix(in srgb, var(--g-color) 15%, transparent);
+  border-radius: var(--radius-md);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.qrcode-dialog .dialog-head {
+  width: 100%;
+  height: fit-content;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  gap: var(--space-sm);
+}
+
+.qrcode-dialog .dialog-close {
+  border-radius: var(--radius-md);
+  background-color: white;
+}
+
+.share-box .divider {
+  width: 1px;
+  align-self: stretch;
+  background-color: color-mix(in srgb, var(--g-color) 12%, transparent);
+}
+
+.sponser-btn {
+  width: fit-content;
+  height: fit-content;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-sm);
+
+  flex-direction: row;
+  text-decoration: none;
+}
+
+.sponser-icon {
+  color: var(--g-color);
+}
+
+.sponser-btn p {
+  color: var(--g-color);
+}
+
+@media (max-width: 768px) {
+  .share-box {
+    width: 100%;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .share-box .btn-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-xs);
+  }
+
+  .share-box .btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .share-box .divider {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .share-box .btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .share-text {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "blog-v2",
+  "version": "1.0.0",
+  "description": "纯 HTML 静态博客：构建期渲染 Markdown 与 SEO 数据",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/node/cli/dev.ts",
+    "build": "tsx src/node/cli/build.ts",
+    "preview": "tsx src/node/cli/dev.ts --no-watch",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@mdit/plugin-container": "^2.2.0",
+    "@mdit/plugin-tab": "^2.1.1",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.0.3",
+    "minisearch": "^7.2.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.11",
+    "@types/qrcode": "^1.5.6",
+    "esbuild": "^0.28.2",
+    "shiki": "^4.6.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

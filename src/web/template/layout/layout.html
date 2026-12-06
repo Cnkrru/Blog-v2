@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="{{ROOT}}favicon.svg">
+  <link rel="icon" href="{{ROOT}}favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="{{ROOT}}apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="{{SITE_TITLE}}" href="{{ROOT}}rss.xml">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="keywords" content="{{KEYWORDS}}">
+  <meta name="robots" content="{{ROBOTS}}">
+  <link rel="canonical" href="{{CANONICAL}}">
+  <meta property="og:type" content="{{OG_TYPE}}">
+  <meta property="og:site_name" content="{{SITE_TITLE}}">
+  <meta property="og:locale" content="{{OG_LOCALE}}">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta property="og:image:alt" content="{{OG_IMAGE_ALT}}">
+  <meta name="twitter:card" content="{{TWITTER_CARD}}">
+  <meta name="twitter:image" content="{{TWITTER_IMAGE}}">
+  <meta name="twitter:image:alt" content="{{TWITTER_IMAGE_ALT}}">
+  <meta name="twitter:title" content="{{TWITTER_TITLE}}">
+  <meta name="twitter:description" content="{{TWITTER_DESCRIPTION}}">
+  {{ARTICLE_META}}
+  {{JSON_LD}}
+  <link rel="stylesheet" href="{{ROOT}}assets/style.css">
+  <script>window.__POSTS__ = {{POSTS_JSON}};</script>
+  <script type="module" src="{{ROOT}}assets/main.js"></script>
+</head>
+<body class="blue dark default bg-img">
+  <div id="app">
+    <div class="loading-bar" id="loading-bar">
+      <div class="loading-bar-inner"></div>
+    </div>
+
+    <header class="header">
+      <a class="logo" href="{{ROOT}}index.html"><p>Cnkrru</p></a>
+      <div class="search">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" placeholder="搜索" aria-label="搜索">
+      </div>
+      <div class="button-list">
+        <button id="sidebar-btn" class="button sidebar-btn" title="菜单">
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+        <button class="button" id="ld-btn" title="切换亮暗">
+          <svg class="icon ld-icon-dark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon ld-icon-light" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <button id="immersive" class="button immersive-btn" title="沉浸阅读">
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </button>
+        <button id="music-btn" class="button" title="音乐">
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="center">
+      <aside class="sidebar">
+        <div class="avator">
+          <img id="avatorImg" src="{{ROOT}}assets/avator.webp" alt="Cnkrru的头像" loading="lazy" title="头像">
+        </div>
+        <div class="welcome">欢迎来到我的博客</div>
+        <div class="weather-ip">
+          <span class="weather weather-skeleton weather-skeleton-temp" id="weather"></span>
+          <span class="ip weather-skeleton weather-skeleton-city" id="ip"></span>
+        </div>
+        <nav class="nav">
+          <a class="nav-elName" href="{{ROOT}}postlist.html">文章</a>
+          <a class="nav-elName" href="{{ROOT}}about.html">关于</a>
+          <a class="nav-elName" href="{{ROOT}}category.html">分类</a>
+          <a class="nav-elName" href="{{ROOT}}tag.html">标签</a>
+          <a class="nav-elName" href="{{ROOT}}photo.html">图集</a>
+          <a class="nav-elName" href="{{ROOT}}link.html">链接</a>
+          <a class="nav-elName" href="{{ROOT}}setting.html">设置</a>
+        </nav>
+        <button class="bsz-btn" id="bszOpen">统计</button>
+        <dialog class="bsz-box">
+          <div class="bsz-header">
+            <p>站点统计</p>
+            <button id="bszClose">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="bsz-body">
+            <div class="bsz-item"><span class="bsz-label">今日访问</span><span class="bsz-num" id="busuanzi_today_pv"></span></div>
+            <div class="bsz-item"><span class="bsz-label">今日访客</span><span class="bsz-num" id="busuanzi_today_uv"></span></div>
+            <div class="bsz-item"><span class="bsz-label">站点访问</span><span class="bsz-num" id="busuanzi_site_pv"></span></div>
+            <div class="bsz-item"><span class="bsz-label">站点访客</span><span class="bsz-num" id="busuanzi_site_uv"></span></div>
+            <div class="bsz-item"><span class="bsz-label">本页浏览</span><span class="bsz-num" id="busuanzi_page_pv"></span></div>
+            <div class="bsz-item"><span class="bsz-label">本页访客</span><span class="bsz-num" id="busuanzi_page_uv"></span></div>
+          </div>
+          <div class="bsz-footer">
+            <p>Power by</p>
+            <a href="https://www.busuanzi.cc/">不蒜子</a>
+          </div>
+        </dialog>
+      </aside>
+      <div class="sidebar-overlay"></div>
+
+      <main class="main">
+{{CONTENT}}
+      </main>
+    </div>
+
+    <footer class="footer">
+      <div class="webage">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span id="webageText"></span>
+      </div>
+      <div class="copyright">© Cnkrru,power by Vue,All rights reserved</div>
+    </footer>
+
+    {{EXTRA}}
+
+    <div class="music-player" id="musicPlayer" hidden>
+      <div class="mp-head">
+        <div class="mp-cover">
+          <img id="mpCover" alt="封面" hidden />
+          <svg id="mpCoverFallback" class="mp-cover-fallback" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </div>
+        <div class="mp-meta">
+          <h4 class="mp-title" id="mpTitle">未选择歌曲</h4>
+          <p class="mp-artist" id="mpArtist">未知艺术家</p>
+          <p class="mp-status" id="mpStatus" hidden></p>
+        </div>
+        <button class="mp-close" id="mpClose" title="关闭">
+          <svg class="mp-close-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mp-controls">
+        <button class="mp-btn" id="mpPrev" title="上一首">
+          <svg class="mp-ctrl-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="19 20 9 12 19 4 19 20"></polygon>
+            <line y1="4" x2="5" y2="20" x1="5"></line>
+          </svg>
+        </button>
+        <button class="mp-play" id="mpPlay" title="播放/暂停">
+          <svg class="mp-play-icon" id="mpPlayIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <svg class="mp-play-icon" id="mpPauseIcon" hidden xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+        <button class="mp-btn" id="mpNext" title="下一首">
+          <svg class="mp-ctrl-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 4 15 12 5 20 5 4"></polygon>
+            <line y1="4" x2="19" y2="20" x1="19"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mp-progress">
+        <span class="mp-time" id="mpCurrent">0:00</span>
+        <input class="mp-range" id="mpSeek" type="range" min="0" max="100" step="0.1" value="0" />
+        <span class="mp-time" id="mpDuration">0:00</span>
+      </div>
+
+      <div class="mp-volume">
+        <button class="mp-btn" id="mpMute" title="静音">
+          <svg class="mp-ctrl-icon" id="mpVolumeIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg class="mp-ctrl-icon" id="mpMutedIcon" hidden xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <input class="mp-range" id="mpVolume" type="range" min="0" max="1" step="0.05" value="1" />
+      </div>
+
+      <div class="mp-listhead">
+        <button class="mp-listtoggle" id="mpListToggle">
+          <svg class="mp-ctrl-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span id="mpListCount">播放列表 (0)</span>
+        </button>
+      </div>
+
+      <ul class="mp-list" id="mpList" hidden></ul>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="{{ROOT}}favicon.svg">
+  <link rel="icon" href="{{ROOT}}favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="{{ROOT}}apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="{{SITE_TITLE}}" href="{{ROOT}}rss.xml">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="keywords" content="{{KEYWORDS}}">
+  <meta name="robots" content="{{ROBOTS}}">
+  <link rel="canonical" href="{{CANONICAL}}">
+  <meta property="og:type" content="{{OG_TYPE}}">
+  <meta property="og:site_name" content="{{SITE_TITLE}}">
+  <meta property="og:locale" content="{{OG_LOCALE}}">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta property="og:image:alt" content="{{OG_IMAGE_ALT}}">
+  <meta name="twitter:card" content="{{TWITTER_CARD}}">
+  <meta name="twitter:image" content="{{TWITTER_IMAGE}}">
+  <meta name="twitter:image:alt" content="{{TWITTER_IMAGE_ALT}}">
+  <meta name="twitter:title" content="{{TWITTER_TITLE}}">
+  <meta name="twitter:description" content="{{TWITTER_DESCRIPTION}}">
+  {{ARTICLE_META}}
+  {{JSON_LD}}
+  <link rel="stylesheet" href="{{ROOT}}assets/style.css">
+  <script>window.__POSTS__ = {{POSTS_JSON}};</script>
+  <script type="module" src="{{ROOT}}assets/main.js"></script>
+</head>
+<body class="blue dark default bg-img">
+  <div id="app">
+    <div class="loading-bar" id="loading-bar">
+      <div class="loading-bar-inner"></div>
+    </div>
+{{CONTENT}}
+  </div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+/* 1) body（原 .root 壳）作为容器：整体内缩 + 纵向安排四块 */
+.card {
+  padding: var(--space-lg);               /* 容器内缩 */
+}
+.card .header {
+  margin-bottom: var(--space-lg);         /* header加下外边距 */
+}
+.card .footer {
+  margin-top: var(--space-lg);            /* footer加上外边距 */
+}
+.card .center {
+  gap: var(--space-lg);               /* sidebar 与 main 之间横间隔 */
+}
+
+/* 2) 四块区域各自变成独立卡片：圆角 + 实底玻璃 + 边框 + 投影 */
+.card .header,
+.card .sidebar,
+.card .footer,
+.card .main {
+  border-radius: var(--radius-xl);                 /* 16px, 超大圆角外套 */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);     /* 悬浮投影，让卡片"离地" */
+  border: 1px solid color-mix(in srgb, var(--g-color) 12%, transparent);
+}
+
+/* ====================<响应式>==================== */
+@media (max-width: 768px) {
+  /* [响应式-sm] 手机 */
+  /* 此档 .sidebar 是脱离文档流的 fixed 浮层抽屉，卡片化的圆角/投影/边框不再适用；
+     需 !important 才能盖过 App.vue 中同特异性的 .sidebar[data-v] 基础边框（与本文件桌面档同一处既有冲突） */
+  .card .sidebar {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  /* 卡片内缩与块间距在窄屏收紧一档，避免可视区被留白吃掉 */
+  .card {
+    padding: var(--space-sm);
+  }
+  .card .header {
+    margin-bottom: var(--space-sm);
+  }
+  .card .footer {
+    margin-top: var(--space-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  /* [响应式-xs] 窄屏 */
+  /* 窄屏再收紧一档 */
+  .card {
+    padding: var(--space-xs);
+  }
+  .card .header {
+    margin-bottom: var(--space-xs);
+  }
+  .card .footer {
+    margin-top: var(--space-xs);
+  }
+}
