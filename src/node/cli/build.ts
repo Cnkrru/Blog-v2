@@ -167,10 +167,10 @@ async function build() {
   const page = (fragment: string, values: Record<string, string>, seo: SeoInput, extra = '') =>
     render(layout, {
       ...seoValues(seo),
-      ROOT: './',
+      ROOT: '/',
       CONTENT: render(fragment, values),
       EXTRA: extra,
-      POSTS_JSON: searchJson(posts, './'),
+      POSTS_JSON: searchJson(posts, '/'),
     })
 
   /* ====================<post>==================== */
@@ -204,10 +204,10 @@ ${tocFabHtml(post)}`
         updatedTime: post.update,
         tags: post.tags,
       }),
-      ROOT: '../',
+      ROOT: '/',
       CONTENT: content,
       EXTRA: extra,
-      POSTS_JSON: searchJson(posts, '../'),
+      POSTS_JSON: searchJson(posts, '/'),
     })
 
     await writeFile(join(DIST_DIR, 'post', `${post.slug}.html`), html)
@@ -216,9 +216,9 @@ ${tocFabHtml(post)}`
   /* ====================<index>==================== */
   const indexHtml = render(indexLayout, {
     ...seoValues({ title: SITE_TITLE, description: SITE_DESCRIPTION, route: '/' }),
-    ROOT: './',
+    ROOT: '/',
     CONTENT: render(indexTpl, { HEATMAP: heatmapHtml(posts) }),
-    POSTS_JSON: searchJson(posts, './'),
+    POSTS_JSON: searchJson(posts, '/'),
   })
   await writeFile(join(DIST_DIR, 'index.html'), indexHtml)
 
