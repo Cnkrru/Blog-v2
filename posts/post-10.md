@@ -22,25 +22,25 @@ python虽然慢，但是胜在语法简单，开发速度快，不需要编译�
 - 挑一个自己想用的解释器版本下载就行
   - 这里我选的是12.7,版本不是越新越好,要考虑库成熟度,python12.7是两年前的，库挺成熟
 - 下载页:
-![python下载页](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-13/python下载页.png)
+![python下载页](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-10/python下载页.png)
 - 这里看自己的系统是什么，是什么架构的，大部分人的应该是Windows 64位,对应图片中的`Windows installer(64bit)`
 ### 2. 安装过程
 #### 1. 第一步
 > 双击安装包
-- ![python安装第一步](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-13/python-install-1.png)
+- ![python安装第一步](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-10/python-install-1.png)
 - 把`add python.exe to PATH`勾选上
 - 选择`customize installation`
 #### 2. 第二步
-- ![python安装第二步](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-13/python-install-3.png)
+- ![python安装第二步](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-10/python-install-3.png)
 - 这一步pip一定要勾选上，pip是python的官方包管理器
 - 文档和测试可以不管
 #### 3. 第三步
-- ![python安装第三步](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-13/python-install-4.png)
+- ![python安装第三步](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-10/python-install-4.png)
 - 把`add python to environment variables`勾选上
 - 把安装目录改为自己指定的文件夹位置
 #### 4. 安装完成后
 > 再次运行安装包会进入`Modify Setup`界面，可以修改组件、修复或卸载
-- ![python修改安装](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-13/python-install-2.png)
+- ![python修改安装](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-10/python-install-2.png)
 ### 3. 安装结果
 ::: filetree
 - python/ | 解释器安装目录

@@ -25,18 +25,18 @@ go语言配置极其简单，和安装一个软件一样，不用管环境变量
 ### 1. 安装
 按照如下图片步骤做就行
 1. 首页
-![go官网首页](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-15/go-1.png)
+![go官网首页](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-12/go-1.png)
 2. 下载页
-![go下载页](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-15/go-2.png)
+![go下载页](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-12/go-2.png)
 > 大多数人是Windows 64位，选`go1.27.4.windows-amd64.msi`
 3. 欢迎页
-![go安装向导](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-15/go-install-1.png)
+![go安装向导](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-12/go-install-1.png)
 4. 同意协议
-![go同意协议](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-15/go-install-2.png)
+![go同意协议](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-12/go-install-2.png)
 5. 选择go安装地址
-![go安装路径](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-15/go-install-3.png)
+![go安装路径](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-12/go-install-3.png)
 6. 安装
-![go安装进度](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-15/go-install-4.png)
+![go安装进度](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-12/go-install-4.png)
 7. 验证
 ```sh
 go version

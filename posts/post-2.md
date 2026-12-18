@@ -12,6 +12,7 @@ keywords: typescript
 
 ### 1. 初始化JavaScript项目
 
+#### 1. 初始化 
 ```console
 $ npm init
 
@@ -58,6 +59,15 @@ type: (commonjs) module
 }
 ```
 
+#### 2. 运行
+- 修改`package.json`
+```diff
+  "scripts": {
+-   "test": "test"
++   "start": "node index.js"
+  },
+```
+
 ### 2. 安装typescript
 
 ```sh
@@ -68,7 +78,7 @@ npm install typescript
 看个人情况，不喜欢写ts，不用也挺好
 :::
 
-### 3. 初始化ts配置并简单修改一下
+### 3. 初始化ts配置
 
 ```sh
 npx tsc --init

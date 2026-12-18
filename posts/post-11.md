@@ -27,20 +27,20 @@ node.js版本众多，有时候，不同项目需要不同的node版本，nvm可
 > nvm下载:[https://www.nvmnode.com/zh/guide/download.html](https://www.nvmnode.com/zh/guide/download.html)
 - 根据自己电脑操作系统和架构选就行，大多数人是Windows 64位
 ##### 1.2.1 第一步
-![nvm-1](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-14/nvm-1.png)
+![nvm-1](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-11/nvm-1.png)
 - 和大多软件一样，同一一下协议
 ##### 1.2.2 第二步
-![nvm-2](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-14/nvm-2.png)
+![nvm-2](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-11/nvm-2.png)
 - 路径随便选
 - 这里我后来改了，改成`nvm/version`，推荐多套一层
 ##### 1.2.3 第三步
-![nvm-3](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-14/nvm-3.png)
+![nvm-3](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-11/nvm-3.png)
 - 工作模式，选skim就行
 ##### 1.2.4 第四步
-![nvm-4](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-14/nvm-4.png)
+![nvm-4](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-11/nvm-4.png)
 这个默认的就行，想在使用`nvm use <node.js版本>`这个指令时，如果电脑没有这个版本，直接自动下载的话，可以勾选第三个`自动下载缺失版本`
 ##### 1.2.5 第五步
-![nvm-5](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-14/nvm-5.png)
+![nvm-5](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-11/nvm-5.png)
 - 填邮件会受到nvm团队的一些有关更新之类的邮件，留空就行，没用
 
 接下来就没问题了，next就行
